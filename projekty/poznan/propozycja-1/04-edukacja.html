@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edukacja w Poznaniu | Badam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --s: 1;
+  --red: #FF0000; --deep: #005F73; --rust: #CA6702;
+  --ink: #000; --ink2: #3a3a3a; --sub: #4d4d4d; --line: #d0d0d0; --track: #EFEFEF;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; }
+body { font-family: "Open Sans", Arial, Helvetica, sans-serif; color: var(--ink); }
+
+/* Kartka A4 poziomo 1414 × 1000 px, skalowana do szerokości okna */
+.sheet { width: calc(1414px * var(--s)); height: calc(1000px * var(--s)); margin: 16px auto; overflow: hidden; }
+.page { width: 1414px; height: 1000px; padding: 56px 64px 40px; background: #fff; transform: scale(var(--s)); transform-origin: top left; display: flex; flex-direction: column; }
+
+/* Nagłówek kartki */
+.head { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 18px; border-bottom: 5px solid var(--red); }
+h1 { margin: 0; font-size: 64px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; color: #000; }
+.subtitle { margin: 8px 0 0; font-size: 20px; font-weight: 400; color: var(--sub); }
+.head img { height: 52px; width: auto; display: block; }
+
+/* Treść */
+h2 { margin: 0; font-size: 24px; font-weight: 700; color: #000; line-height: 1.2; }
+h2 .note { font-size: 17px; font-weight: 400; color: var(--ink2); margin-left: 10px; }
+h3 { margin: 0 0 10px; font-size: 19px; font-weight: 600; color: #000; }
+p, .txt { font-size: 17px; font-weight: 400; color: var(--ink2); line-height: 1.4; text-wrap: pretty; }
+
+.main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 481px; margin-top: 32px; min-height: 0; }
+.left { padding-right: 48px; display: flex; flex-direction: column; }
+.right { padding-left: 48px; border-left: 1px solid var(--line); display: flex; flex-direction: column; }
+
+/* Lewa: uczniowie (słupki) i placówki (ikony) */
+.colhead { display: grid; grid-template-columns: 200px minmax(0, 1fr) 160px; column-gap: 14px; row-gap: 8px; margin: 18px 0 16px; }
+.colhead h3 { margin: 0; }
+.colhead .c2 { grid-column: 1 / span 2; }
+.colhead .c3 { grid-column: 3; grid-row: 1; }
+.legend { list-style: none; padding: 0; margin: 0; display: flex; gap: 24px; font-size: 17px; line-height: 1; color: var(--ink2); }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.legend i { width: 16px; height: 16px; flex: none; background: var(--deep); display: inline-block; }
+.legend i.o { background: var(--red); }
+.legend-below { margin-top: 16px; margin-left: 0; }
+.rows { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.rows li { display: grid; grid-template-columns: 200px minmax(0, 1fr) 160px; column-gap: 14px; align-items: center; white-space: nowrap; }
+.rows .l { font-size: 17px; color: var(--ink2); text-align: left; }
+.rows .tr { display: flex; align-items: center; height: 34px; }
+.rows .a { display: block; flex: none; height: 24px; background: var(--deep); }
+.rows .b { display: block; flex: none; height: 24px; background: var(--red); }
+.rows .v { margin-left: 12px; font-size: 19px; font-weight: 700; color: #000; font-variant-numeric: tabular-nums; }
+.rows .pl { display: flex; align-items: center; gap: 10px; }
+.rows .pl svg { width: 28px; height: 28px; flex: none; fill: none; stroke: #9B2226; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.rows .pl b { font-size: 24px; font-weight: 700; color: #000; }
+
+/* Duże liczby */
+.big { font-size: 68px; font-weight: 700; color: var(--red); line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+.big .u { font-size: 34px; font-weight: 700; color: #000; letter-spacing: 0; }
+.mid { font-size: 52px; font-weight: 700; color: var(--red); line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+.mid .u { font-size: 25px; font-weight: 700; color: #000; letter-spacing: 0; }
+.fact { display: flex; align-items: center; gap: 22px; }
+.fact .txt { margin: 0; }
+.bottom { margin-top: auto; padding-top: 22px; border-top: 1px solid var(--line); height: 70px; box-sizing: content-box; }
+
+/* Prawa: słupki poziome */
+.hero { margin: 18px 0 30px; }
+.block { margin-bottom: 28px; }
+.bars { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.bars li { white-space: nowrap; display: grid; grid-template-columns: 224px max-content 1fr; column-gap: 12px; align-items: center; font-size: 17px; color: var(--ink2); }
+.bars .tr { height: 22px; display: flex; }
+.bars .br { display: block; height: 100%; background: var(--deep); border-radius: 0 3px 3px 0; }
+.bars .me { color: #000; font-weight: 700; }
+.bars .me .br { background: var(--red); }
+.bars .val { text-align: left; font-weight: 700; color: #000; font-variant-numeric: tabular-nums; }
+
+/* Stopka */
+.foot { margin-top: 20px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 400; color: var(--ink2); line-height: 1.4; }
+
+@page { size: A4 landscape; margin: 0; }
+@media print {
+  .sheet { width: auto; height: auto; margin: 0; overflow: visible; }
+  .page { transform: scale(0.7425); }
+}
+
+.rows .g { display: block; flex: none; height: 100%; background: #d0d0d0; }
+.sec2 { margin-top: 40px; }
+.left .fact.f187 { margin-top: 44px; }
+.right h2 + .fact { margin-top: 18px; gap: 18px; }
+.right h2.h-uni { margin-top: 56px; margin-bottom: 18px; }
+.bars.big-bars { gap: 6px; }
+.bars.big-bars li { grid-template-columns: 224px max-content 1fr; }
+.bars.big-bars .tr { height: 24px; }
+.bars.big-bars .br { border-radius: 0; }
+
+/* Wersja 3: dwa pasy, lewa i prawa część wyrównane */
+.grid3 { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 481px; grid-template-rows: 1fr 1fr; margin-top: 32px; min-height: 0; }
+.cell { min-width: 0; }
+.cl { padding-right: 48px; }
+.cr { padding-left: 48px; border-left: 1px solid var(--line); }
+.row2 { padding-top: 26px; border-top: 1px solid var(--line); }
+.cl:not(.row2), .cr:not(.row2) { padding-bottom: 24px; }
+.cr.row2 { border-top: 1px solid var(--line); }
+.f187 { margin-top: 44px; }
+.f187 h3 { margin: 0 0 10px; }
+.f187 .txt { margin: 6px 0 0; }
+.dojazdy { margin-top: 22px; }
+.dojazdy .fact { gap: 20px; }
+.dojazdy .fact .txt { max-width: 220px; }
+.facts2 { list-style: none; padding: 0; margin: 34px 0 0; display: flex; flex-direction: column; gap: 20px; }
+.facts2 li { display: grid; grid-template-columns: 185px minmax(0, 1fr); column-gap: 20px; align-items: center; }
+.facts2 b { display: block; font-size: 32px; font-weight: 700; line-height: 1.1; color: #000; white-space: nowrap; }
+.facts2 span { display: block; font-size: 17px; color: var(--ink2); line-height: 1.35; }
+.cr .bars.big-bars { margin-top: 0; }
+.colhead-r { display: block; margin: 16px 0 12px; }
+.bars li.wrap > span:first-child { white-space: normal; line-height: 1.25; }
+</style>
+</head>
+<body>
+<div class="sheet">
+<main class="page">
+
+  <header class="head">
+    <div><h1>Edukacja w Poznaniu</h1></div>
+    <img src="data:image/png;base64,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" alt="Badam – Baza Danych Miasta Poznania">
+  </header>
+
+  <div class="grid3">
+
+    <section class="cell cl" aria-labelledby="h-szkoly">
+      <h2 id="h-szkoly">Szkoły</h2>
+      <div class="colhead">
+        <h3 class="c2">Liczba uczniów w różnych typach szkół</h3>
+        <h3 class="c3">Liczba placówek</h3>
+      </div>
+      <ul class="rows" role="img" aria-label="Uczniowie i placówki w Poznaniu w 2024 r.: żłobki i kluby dziecięce 4 152 dzieci, 171 placówek; przedszkola 20 831 dzieci, w tym około 900 spoza Poznania, 288 placówek; szkoły podstawowe 48 439 uczniów, w tym 3 745 spoza Poznania, 151 szkół; szkoły średnie 49 291 uczniów, w tym 17 650 spoza Poznania, 154 szkoły; szkoły policealne 12 800 uczniów, 71 szkół.">
+        <li><span class="l">żłobki i kluby dziecięce</span><div class="tr"><span class="a" style="width:11px"></span><span class="v">4&nbsp;tys.</span></div><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h15a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6z"/><path d="M3 10a8 8 0 0 1 8-8v8"/><path d="M18 10l2-4h2"/><circle cx="8" cy="19.5" r="1.8"/><circle cx="15" cy="19.5" r="1.8"/></svg><b>171</b></span></li>
+        <li><span class="l">przedszkola</span><div class="tr"><span class="a" style="width:52px"></span><span class="b" style="width:2px"></span><span class="v">21&nbsp;tys.</span></div><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="7" height="7"/><rect x="14" y="13" width="7" height="7"/><rect x="8.5" y="4" width="7" height="7"/></svg><b>288</b></span></li>
+        <li><span class="l">szkoły podstawowe</span><div class="tr"><span class="a" style="width:117px"></span><span class="b" style="width:10px"></span><span class="v">48&nbsp;tys.</span></div><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M10 21v-5h4v5"/><path d="M12 5V2h3"/></svg><b>151</b></span></li>
+        <li><span class="l">szkoły średnie</span><div class="tr"><span class="a" style="width:82px"></span><span class="b" style="width:46px"></span><span class="v">49&nbsp;tys.</span></div><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2z"/><path d="M12 6v14"/></svg><b>154</b></span></li>
+        <li><span class="l">szkoły policealne</span><div class="tr"><span class="a" style="width:33px"></span><span class="v">13&nbsp;tys.</span></div><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M7 8h10M7 11h6"/><circle cx="16" cy="17" r="2.5"/><path d="M14.8 19.2 14 22l2-1 2 1-.8-2.8"/></svg><b>71</b></span></li>
+      </ul>
+      <ul class="legend legend-below" aria-hidden="true"><li><i></i>uczniowie z Poznania</li><li><i class="o"></i>uczniowie spoza Poznania</li></ul>
+    </section>
+
+    <section class="cell cr" aria-labelledby="h-dojazdy">
+      <h2 id="h-dojazdy">Dojazdy do szkół</h2>
+      <div class="dojazdy">
+        <div class="fact">
+          <span class="big">1 na 3</span>
+          <p class="txt">uczniów szkół średnich dojeżdża do Poznania spoza miasta</p>
+        </div>
+        <ul class="facts2">
+          <li><b>21&nbsp;tys.</b><span>uczniów przyjeżdża do szkół w&nbsp;Poznaniu</span></li>
+          <li><b>1&nbsp;tys.</b><span>uczniów z&nbsp;Poznania wyjeżdża do szkół poza miastem</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cell cl row2" aria-labelledby="h-uczelnie">
+      <h2 id="h-uczelnie">Uczelnie</h2>
+      <div class="colhead">
+        <h3 class="c2">Liczba studentów</h3>
+        <h3 class="c3">Liczba uczelni</h3>
+      </div>
+      <ul class="rows" role="img" aria-label="W roku akademickim 2024/25 na 24 poznańskich uczelniach studiowało 100 433 osób. Według ankiety uczelni 76% z nich pochodzi spoza Poznania, 19% z Poznania, dla 5,5% brak danych.">
+        <li><span class="l">studenci</span><div class="tr"><span class="a" style="width:52px"></span><span class="b" style="width:210px"></span><span class="v">100&nbsp;tys.</span></div><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg><b>24</b></span></li>
+      </ul>
+      <ul class="legend legend-below" aria-hidden="true"><li><i></i>studenci z Poznania</li><li><i class="o"></i>studenci spoza Poznania</li></ul>
+      <div class="f187">
+        <h3>Studenci na 1000 mieszkańców</h3>
+        <div class="mid">187</div>
+        <p class="txt">najwięcej wśród największych miast, w Polsce średnio 34</p>
+      </div>
+    </section>
+
+    <section class="cell cr row2" aria-labelledby="h-najwieksze">
+      <h2 id="h-najwieksze">Największe uczelnie w Poznaniu</h2>
+      <div class="colhead colhead-r"><h3>Liczba studentów</h3></div>
+      <ol class="bars big-bars" aria-label="Największe uczelnie w Poznaniu według liczby studentów w roku akademickim 2024/25: Uniwersytet Adama Mickiewicza 27,3 tys., Politechnika Poznańska 14,5 tys., Uniwersytet WSB Merito 11,9 tys., Uniwersytet Ekonomiczny 7,7 tys., Uniwersytet Medyczny 7,3 tys., Uniwersytet Przyrodniczy 6,8 tys.">
+        <li class="wrap"><span>Uniwersytet Adama Mickiewicza</span><span class="tr"><span class="br" style="width:110px"></span></span><span class="val">27&nbsp;tys.</span></li><li><span>Politechnika Poznańska</span><span class="tr"><span class="br" style="width:59px"></span></span><span class="val">15&nbsp;tys.</span></li><li><span>Uniwersytet WSB Merito</span><span class="tr"><span class="br" style="width:48px"></span></span><span class="val">12&nbsp;tys.</span></li><li><span>Uniwersytet Ekonomiczny</span><span class="tr"><span class="br" style="width:31px"></span></span><span class="val">8&nbsp;tys.</span></li><li><span>Uniwersytet Medyczny</span><span class="tr"><span class="br" style="width:30px"></span></span><span class="val">7&nbsp;tys.</span></li><li><span>Uniwersytet Przyrodniczy</span><span class="tr"><span class="br" style="width:27px"></span></span><span class="val">7&nbsp;tys.</span></li>
+      </ol>
+    </section>
+
+  </div>
+
+  <footer class="foot">Źródło: GUS (uczniowie, studenci, dojazdy do szkół), Ministerstwo Edukacji Narodowej (szkoły i przedszkola), Urząd Miasta Poznania (żłobki, badanie ankietowe uczelni). Dane za 2024 r. i rok akademicki 2024/25. Szkoły średnie: licea, technika i szkoły branżowe. Przedszkola: część czerwona to szacunek. Studenci: podział według ankiety uczelni, bez 5,5% osób, o których brak danych.</footer>
+
+</main>
+</div>
+<script>
+  // Skalowanie slajdu do szerokości okna (od 0,2 do 1).
+  function skaluj() {
+    var s = Math.min(1, Math.max(0.2, (document.documentElement.clientWidth - 32) / 1414));
+    document.documentElement.style.setProperty('--s', s);
+  }
+  window.addEventListener('resize', skaluj);
+  skaluj();
+</script>
+<script src="../shared/auto-wysokosc.js"></script>
+</body>
+</html>

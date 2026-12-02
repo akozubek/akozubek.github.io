@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doba w Poznaniu</title>
+
+<script>
+/* =====================================================================
+   DANE I TEKSTY
+   Tylko tę część trzeba edytować, żeby zmienić liczby lub opisy.
+   Kafelki, legenda i Zegar miasta rysują się z tego bloku.
+   Zasady: liczby jako tekst do wyświetlenia (np. "4,3"), teksty w "...".
+   ===================================================================== */
+const DANE = {
+  tytul: "Doba w Poznaniu",
+  podtytul: "Przeciętny dzień 2025: ile razy coś dzieje się w mieście w ciągu 24 godzin",
+
+  naglowek_kafelkow: "W ciągu jednej doby",
+  naglowek_zegara: "Zegar miasta",
+
+  // Grupy tematyczne: kolor belki na kafelku (tylko z palety Badam)
+  grupy: {
+    ludzie:     { nazwa: "ludzie",           kolor: "#FF0000" },
+    gospodarka: { nazwa: "gospodarka",       kolor: "#CA6702" },
+    ruch:       { nazwa: "ruch",             kolor: "#0A9396" },
+    uslugi:     { nazwa: "usługi i miejsca", kolor: "#005F73" },
+  },
+
+  // Kafelki: grupa, etykieta, liczba, jednostka (może być ""), opis, ikona
+  kafelki: [
+    { grupa: "ludzie",     etykieta: "Ludzie",     liczba: "26",   jednostka: "",     opis: "dzieci rodzi się w poznańskich szpitalach",               ikona: "dziecko" },
+    { grupa: "ludzie",     etykieta: "Ludzie",     liczba: "20",   jednostka: "",     opis: "osób umiera",                              ikona: "swieca" },
+    { grupa: "ludzie",     etykieta: "Ludzie",     liczba: "4",    jednostka: "",     opis: "pary biorą ślub",                          ikona: "obraczki" },
+    { grupa: "gospodarka", etykieta: "Gospodarka", liczba: "28",   jednostka: "",     opis: "nowych firm",                              ikona: "teczka" },
+    { grupa: "gospodarka", etykieta: "Gospodarka", liczba: "15",   jednostka: "",     opis: "nowych mieszkań",                          ikona: "dom" },
+    { grupa: "gospodarka", etykieta: "Gospodarka", liczba: "4,3",  jednostka: "tys.", opis: "noclegów dla turystów",                    ikona: "lozko" },
+    { grupa: "ruch",       etykieta: "Ruch",       liczba: "776",  jednostka: "tys.", opis: "przejazdów komunikacją miejską",           ikona: "autobus" },
+    { grupa: "ruch",       etykieta: "Ruch",       liczba: "11,4", jednostka: "tys.", opis: "pasażerów na lotnisku Ławica",             ikona: "samolot" },
+    { grupa: "ruch",       etykieta: "Ruch",       liczba: "29",   jednostka: "tys.", opis: "przejazdów rowerem",                       ikona: "rower" },
+    { grupa: "uslugi",     etykieta: "Usługi",     liczba: "3,9",  jednostka: "tys.", opis: "książek wypożycza Biblioteka Raczyńskich", ikona: "ksiazka" },
+    { grupa: "uslugi",     etykieta: "Usługi",     liczba: "2,3",  jednostka: "tys.", opis: "rozmów prowadzi infolinia miasta",         ikona: "telefon" },
+    { grupa: "uslugi",     etykieta: "Miejsca",    liczba: "1,8",  jednostka: "tys.", opis: "osób odwiedza ZOO",                        ikona: "lapa" },
+  ],
+
+  // Zegar miasta: na_dobe = ile razy zdarzenie zachodzi w ciągu doby (liczba dokładna).
+  // Odstęp („co ile") liczy się sam i wybiera jednostkę: s, min albo h.
+  zegar: [
+    { na_dobe: 11400, opis: "pasażer przechodzi przez lotnisko Ławica" },
+    { na_dobe: 28.1,  opis: "powstaje nowa firma" },
+    { na_dobe: 26,    opis: "rodzi się dziecko" },
+    { na_dobe: 20,    opis: "umiera jedna osoba" },
+    { na_dobe: 15.3,  opis: "oddawane jest nowe mieszkanie" },
+    { na_dobe: 4,     opis: "jedna para bierze ślub" },
+    { na_dobe: 1.6,   opis: "dochodzi do wypadku drogowego" },
+  ],
+
+  zrodlo: "Źródło: GUS, USC, ZTM, Port Lotniczy Poznań-Ławica, Biblioteka Raczyńskich, Poznań Kontakt, ZOO Poznań, 2025. Doba to wartość roczna podzielona przez 365.",
+};
+/* ===================== KONIEC DANYCH ===================== */
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ===================== KOLORY ===================== */
+:root{
+  --red:#FF0000;
+  --ink:#000;
+  --ink2:#3a3a3a;
+  --sub:#4d4d4d;
+  --bg:#fff;
+  --icon:#9B2226;
+  --divider:#d0d0d0;
+  color-scheme:light;
+}
+
+/* ===================== STRONA A4 ===================== */
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#d9d9d9;font-family:"Open Sans",Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.3;padding:24px 16px}
+.stage{width:calc(1414px * var(--s,1));height:calc(1000px * var(--s,1));margin:0 auto}
+.page{width:1414px;height:1000px;background:var(--bg);transform:scale(var(--s,1));transform-origin:0 0;padding:56px 64px 40px;display:grid;grid-template-rows:auto 1fr auto;gap:26px;box-shadow:0 4px 24px rgba(0,0,0,.18)}
+
+/* ===================== NAGŁÓWEK I STOPKA ===================== */
+header{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:5px solid var(--red);padding-bottom:18px}
+h1{font-size:64px;font-weight:800;line-height:1;margin:0;letter-spacing:-.02em;color:var(--ink)}
+.podtytul{font-size:20px;font-weight:400;color:var(--sub);margin:8px 0 0}
+.logo{height:52px;width:auto}
+footer{font-size:13px;font-weight:400;color:var(--ink2);border-top:1px solid var(--divider);padding-top:10px}
+footer p{margin:0}
+
+/* ===================== UKŁAD ===================== */
+.cols{display:grid;grid-template-columns:1fr 1px 340px;gap:28px;min-height:0}
+.sep{background:var(--divider)}
+section{display:flex;flex-direction:column;min-height:0}
+h2{font-size:24px;font-weight:700;color:var(--ink);margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--divider)}
+
+/* ===================== LEGENDA ===================== */
+.legenda{display:flex;gap:28px;font-size:17px;color:var(--ink2);margin:14px 0 0}
+.legenda span{display:flex;align-items:center;gap:8px}
+.legenda b{display:inline-block;width:26px;height:8px;border-radius:4px}
+
+/* ===================== KAFELKI ===================== */
+.kafelki{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:14px 16px;min-height:0}
+.kafel{border:1px solid var(--divider);border-top:8px solid;border-radius:6px;padding:14px 16px;position:relative;display:flex;flex-direction:column}
+.kafel svg{position:absolute;top:12px;right:12px;width:30px;height:30px;fill:none;stroke:var(--icon);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.etykieta{font-size:17px;font-weight:600;color:var(--ink2)}
+.liczba{font-size:52px;font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--ink);margin-top:10px}
+.liczba small{font-size:25px;font-weight:700;color:var(--ink)}
+.opis{font-size:17px;font-weight:400;color:var(--ink2);margin-top:4px}
+
+/* ===================== ZEGAR MIASTA ===================== */
+.zegar{flex:1;display:flex;flex-direction:column}
+.wiersz{flex:1;display:flex;align-items:center;gap:14px;border-bottom:1px dashed var(--divider)}
+.wiersz:last-child{border-bottom:0}
+.co{flex:0 0 152px;white-space:nowrap;font-size:33px;font-weight:700;line-height:1.05;letter-spacing:-.02em;color:var(--ink)}
+.wiersz span.t{font-size:17px;font-weight:400;color:var(--ink2)}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ===================== DRUK ===================== */
+@page{size:A4 landscape;margin:0}
+@media print{
+  body{background:#fff;padding:0}
+  .stage{width:297mm;height:210mm;margin:0;overflow:hidden}
+  .page{box-shadow:none;transform:scale(0.7425)}
+}
+</style>
+</head>
+
+<body>
+<div class="stage">
+<main class="page">
+  <header>
+    <div>
+      <h1 id="tytul"></h1>
+      <p class="podtytul" id="podtytul"></p>
+    </div>
+    <img class="logo" id="logo" alt="Badam – Baza Danych Miasta Poznania">
+  </header>
+
+  <div class="cols">
+    <section aria-labelledby="h-kafelki">
+      <h2 id="h-kafelki"></h2>
+      <div class="kafelki" id="kafelki" role="list"></div>
+      <div class="legenda" id="legenda" aria-hidden="true"></div>
+    </section>
+    <div class="sep" aria-hidden="true"></div>
+    <section aria-labelledby="h-zegar">
+      <h2 id="h-zegar"></h2>
+      <div class="zegar" id="zegar" role="list"></div>
+    </section>
+  </div>
+
+  <footer><p id="zrodlo"></p></footer>
+</main>
+</div>
+
+<script>
+(function(){
+  const NBSP = " ";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s)
+    .replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))
+    .replace(/(^|\s)([wzioauWZIOAU]) /g, "$1$2" + NBSP);
+
+  // Ikony: proste kontury 24 × 24, kolor bordowy z identyfikacji
+  const IK = {
+    dziecko:  '<circle cx="12" cy="7" r="3.2"/><path d="M5.5 21v-3a6.5 6.5 0 0 1 13 0v3"/>',
+    swieca:   '<rect x="8.5" y="11" width="7" height="10" rx="1.2"/><path d="M12 3c2 2.2 2 3.8 0 5.2-2-1.4-2-3 0-5.2z"/>',
+    obraczki: '<circle cx="8.5" cy="14" r="5"/><circle cx="15.5" cy="14" r="5"/>',
+    teczka:   '<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+    dom:      '<path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
+    lozko:    '<path d="M3 19V6M3 15h18v4M21 15v-2.5A3.5 3.5 0 0 0 17.5 9H11v6"/><circle cx="7" cy="11.5" r="1.8"/>',
+    autobus:  '<rect x="5" y="4" width="14" height="13" rx="2.5"/><path d="M5 11h14M8.5 20.5 9.5 17M15.5 20.5 14.5 17"/>',
+    samolot:  '<path d="M21 3 3 10.5l6.5 2.5L12 20l2.5-5.5L21 3z"/><path d="m9.5 13 5-3.5"/>',
+    rower:    '<circle cx="6" cy="16" r="3.8"/><circle cx="18" cy="16" r="3.8"/><path d="M6 16l4-8h5l3 8M10 8l3 8M9 6h3"/>',
+    ksiazka:  '<path d="M3.5 5H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3.5zM20.5 5H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6.5z"/>',
+    telefon:  '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+    lapa:     '<circle cx="6.5" cy="10" r="1.8"/><circle cx="10.5" cy="6.5" r="1.8"/><circle cx="15.5" cy="6.5" r="1.8"/><circle cx="19" cy="10" r="1.8"/><path d="M12.5 12c-3.2 0-5.5 3.2-5.5 5.3 0 2.2 2.3 2 5.5 1 3.2 1 5.5 1.2 5.5-1C18 15.200 15.700 12 12.500 12z"/>'
+  };
+
+  // Ile razy na dobę -> „co ile" (s, min lub h)
+  function coIle(naDobe){
+    const sek = 86400 / naDobe;
+    if (sek < 60)   return Math.round(sek) + NBSP + "s";
+    if (sek < 10800) return Math.round(sek / 60) + NBSP + "min";
+    return Math.round(sek / 3600) + NBSP + "h";
+  }
+
+  document.title = DANE.tytul;
+  $("tytul").textContent = DANE.tytul;
+  $("podtytul").innerHTML = esc(DANE.podtytul);
+  $("zrodlo").innerHTML = esc(DANE.zrodlo);
+  $("h-kafelki").textContent = DANE.naglowek_kafelkow;
+  $("h-zegar").textContent = DANE.naglowek_zegara;
+
+  $("legenda").innerHTML = Object.values(DANE.grupy)
+    .map(g => `<span><b style="background:${g.kolor}"></b>${esc(g.nazwa)}</span>`).join("");
+
+  $("kafelki").innerHTML = DANE.kafelki.map(k => {
+    const g = DANE.grupy[k.grupa];
+    const jedn = k.jednostka ? ` <small>${esc(k.jednostka)}</small>` : "";
+    return `<div class="kafel" role="listitem" style="border-top-color:${g.kolor}">
+      <svg viewBox="0 0 24 24" aria-hidden="true">${IK[k.ikona] || ""}</svg>
+      <div class="etykieta">${esc(k.etykieta)}</div>
+      <div class="liczba">${esc(k.liczba)}${jedn}</div>
+      <div class="opis">${esc(k.opis)}</div>
+    </div>`;
+  }).join("");
+
+  $("zegar").innerHTML = DANE.zegar.map(z =>
+    `<div class="wiersz" role="listitem"><div class="co">co${NBSP}${coIle(z.na_dobe)}</div><span class="t">${esc(z.opis)}</span></div>`
+  ).join("");
+})();
+
+/* Dopasowanie strony A4 do szerokości okna */
+function dopasuj(){ const s = Math.min(1, (document.documentElement.clientWidth - 32) / 1414); document.documentElement.style.setProperty("--s", Math.max(s, 0.2)); }
+dopasuj(); window.addEventListener("resize", dopasuj);
+window.addEventListener("beforeprint", () => document.documentElement.style.setProperty("--s", 0.7425));
+window.addEventListener("afterprint", dopasuj);
+</script>
+
+<!-- Logo Badam (osadzone jako obraz, nie trzeba edytować) -->
+<script>document.getElementById("logo").src = "data:image/png;base64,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";</script>
+<script src="../shared/auto-wysokosc.js"></script>
+</body>
+</html>
