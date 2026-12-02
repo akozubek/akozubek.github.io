@@ -6,6 +6,14 @@
 <title>Poznań w danych – Klub Języka Danych × BADAM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+  // zbieramy błędy z ustawienia.js, żeby pokazać je na stronie
+  window.__bladUstawien = "";
+  window.addEventListener("error", function (e) {
+    if (e.target && e.target.tagName === "SCRIPT") window.__bladUstawien = "Nie znaleziono pliku ustawienia.js (musi leżeć obok index.html).";
+    else if (e.filename && /ustawienia\.js/.test(e.filename)) window.__bladUstawien = "Błąd w ustawienia.js, linia " + e.lineno + ": " + e.message + ". Sprawdź cudzysłowy i przecinki w tej linii.";
+  }, true);
+</script>
 <script src="ustawienia.js"></script>
 <style>
   :root {
@@ -79,6 +87,11 @@
   .sekcja:last-child { border-bottom: 0; }
 
 
+
+  /* Komentarz autora do propozycji (z ustawienia.js, pole "komentarz") */
+  .komentarz { margin: .4rem 0 .6rem; }
+  .komentarz p { margin: 0 0 .4rem; font-size: .88rem; line-height: 1.5; font-style: italic; color: #666; }
+
   /* Karuzela: jeden slajd naraz, strzałki przesuwają o 1 */
   .karuzela-pasek {
     position: sticky; top: 0; z-index: 5;
@@ -128,6 +141,15 @@
 
 <script>
 (function () {
+  if (typeof PROPOZYCJE === "undefined") {
+    const m = document.getElementById("tresc");
+    m.innerHTML = "";
+    const p = document.createElement("p");
+    p.style.cssText = "color:#b00000;font-weight:700;margin:1rem 0";
+    p.textContent = window.__bladUstawien || "Nie udało się wczytać listy propozycji z ustawienia.js.";
+    m.appendChild(p);
+    return;
+  }
   document.getElementById("autor").textContent =
     typeof AUTOR !== "undefined" ? AUTOR : (typeof AUTORKA !== "undefined" ? AUTORKA : "");
   const tablist = document.getElementById("zakladki");
@@ -153,6 +175,13 @@
     panel.setAttribute("aria-labelledby", tab.id);
     panel.hidden = true;
     panel.dataset.zaladowany = "";
+    if (p.komentarz && p.komentarz.length) {
+      const akapity = Array.isArray(p.komentarz) ? p.komentarz : String(p.komentarz).split(/\n\s*\n/);
+      const det = document.createElement("div");
+      det.className = "komentarz";
+      akapity.forEach(t => { const a = document.createElement("p"); a.textContent = t; det.appendChild(a); });
+      panel.appendChild(det);
+    }
     main.appendChild(panel);
     panels.push(panel);
   });
