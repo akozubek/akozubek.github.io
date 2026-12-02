@@ -16,7 +16,7 @@ const PROPOZYCJE = [
       "propozycja-1/edukacja_poznan_uczelnie_v2.html"
     ],
     karuzela: true,
-    komentarz: [ "W tej propozycji slajdy są oparte głównie na danych z 2025 roku. Pomysł jest taki, że pokazujemy statyczny obraz miasta w wybranym punkcie w czasie."]
+    komentarz: [ "W tej propozycji slajdy są oparte głównie na danych z 2025 roku. Pomysł jest taki, żeby pokazać stan miasta w wybranym momencie. Na niektórych slajdach dane pochodzą z roku szkolnego 2024/2025 albo są starsze, bo nowsze nie były dostępne."]
   },
   {
     id: "doba",
