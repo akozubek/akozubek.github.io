@@ -32,6 +32,6 @@ const PROPOZYCJE = [
     pliki: [
       "propozycja-3/poznan-makieta-2.html"
     ],
-    komentarz: [ "Tym, co najbardziej uderzyło mnie w danych miejskich Poznania, jest wpływ miasta na cały region i przyciąganie do miasta ludzi z całego regionu. Poznań świadczy usługi nie tylko dla mieszkańcóœ miasta, ale także dla mieszkańców okolicznych gmin, a często dla całej Wielkopolski.","Pomysł jest taki, że charakterystyczne budynki w Poznaniu (Collegium Maius, biurowiec Bałtyk, szpital na Prostej, itp.) symbolizują różne funkcje, jakie miasto pełni wobec regionu.  To tylko makieta zrobiona z pomocą AI. Właściwą wersję powinien przygotować grafik (nie ja), który umie to narysować w mniej schematycznych sposób niż AI."]
+    komentarz: [ "Tym, co najbardziej uderzyło mnie w danych miejskich Poznania, jest wpływ miasta na cały region i przyciąganie do miasta ludzi z całego regionu. Poznań świadczy usługi nie tylko dla mieszkańcóœ miasta, ale także dla mieszkańców okolicznych gmin, a często dla całej Wielkopolski.","Pomysł jest taki, że charakterystyczne budynki w Poznaniu (Collegium Maius, biurowiec Bałtyk, szpital na Prostej, itp.) symbolizują różne funkcje, jakie miasto pełni wobec regionu.  To tylko makieta zrobiona z pomocą AI. Właściwą wersję powinien przygotować grafik (nie ja), który umie to narysować w mniej schematyczny sposób niż AI."]
   }
 ];
