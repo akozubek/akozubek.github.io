@@ -2,6 +2,68 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
+<script>
+/* ==========================================================================
+   DANE INFOGRAFIKI – tu zmieniasz treści i położenia. Poniżej jest tylko kod.
+   Teksty są wstawiane jako HTML: &nbsp; = twarda spacja, <br> = złamanie linii.
+   ========================================================================== */
+const DANE = {
+
+  tytul: 'Typowy dzień w&nbsp;Poznaniu',
+
+  /* Karty na osi czasu.
+     godzina  – gdzie na osi stoi łodyga (0–24, ułamki dozwolone, np. 7.5 = 7:30)
+     poziom   – wysokość karty: 'nad-wysoko', 'nad-nisko' (nad osią)
+                                 'pod-nisko', 'pod-wysoko' (pod osią)
+     szerokosc – opcjonalnie, domyślnie 190 px                                   */
+  karty: [
+    { godzina: 2,    poziom: 'pod-nisko',  szerokosc: 230, kategoria: 'Turystyka',      liczba: '4,3',  jednostka: 'tys.', opis: 'gości nocuje w&nbsp;poznańskich obiektach noclegowych' },
+    { godzina: 5,    poziom: 'nad-nisko',                  kategoria: 'Transport',      liczba: '160',                      opis: 'tramwajów wyjeżdża z&nbsp;zajezdni' },
+    { godzina: 6,    poziom: 'pod-wysoko',                 kategoria: 'Transport',      liczba: '1,6',                      opis: 'wypadku drogowego' },
+    { godzina: 7.5,  poziom: 'nad-wysoko',                 kategoria: 'Edukacja',       liczba: '21,4', jednostka: 'tys.', opis: 'uczniów przyjeżdża do&nbsp;szkół w&nbsp;Poznaniu' },
+    { godzina: 10,   poziom: 'nad-nisko',                  kategoria: 'Transport',      liczba: '11,4', jednostka: 'tys.', opis: 'pasażerów na&nbsp;lotnisku Ławica' },
+    { godzina: 12,   poziom: 'pod-wysoko',                 kategoria: 'Kultura',        liczba: '3,8',  jednostka: 'tys.', opis: 'wypożyczeń<br>z&nbsp;Biblioteki&nbsp;Raczyńskich' },
+    { godzina: 13.5, poziom: 'nad-wysoko',                 kategoria: 'Sport',          liczba: '2',    jednostka: 'tys.', opis: 'wejść na&nbsp;pływalnie miejskie' },
+    { godzina: 15.5, poziom: 'pod-nisko',                  kategoria: 'Bezpieczeństwo', liczba: '34',                       opis: 'przestępstwa stwierdza policja' },
+    { godzina: 18,   poziom: 'nad-nisko',                  kategoria: 'Kultura',        liczba: '950',                      opis: 'widzów w&nbsp;teatrach i&nbsp;filharmoniach' },
+    { godzina: 18.5, poziom: 'pod-wysoko',                 kategoria: 'Bezpieczeństwo', liczba: '3,2',                      opis: 'pożaru gasi<br>straż&nbsp;pożarna' },
+    { godzina: 20,   poziom: 'nad-wysoko',                 kategoria: 'Kultura',        liczba: '7,3',  jednostka: 'tys.', opis: 'widzów w&nbsp;kinach' },
+    { godzina: 22.5, poziom: 'pod-nisko',                  kategoria: 'Bezpieczeństwo', liczba: '3,4',                      opis: 'osoby trafia do&nbsp;izby wytrzeźwień' }
+  ],
+
+  /* Pasek „W ciągu całej doby” */
+  dobaEtykieta: 'W&nbsp;ciągu całej doby',
+  doba: [
+    { liczba: '26', opis: 'dzieci rodzi się' },
+    { liczba: '20', opis: 'osób umiera' },
+    { liczba: '4',  opis: 'pary biorą ślub' },
+    { liczba: '15', opis: 'mieszkań oddawanych do&nbsp;użytku' }
+  ],
+
+  stopka: 'Liczby to dane roczne za 2025 r. podzielone przez 365. Liczba uczniów to stan z&nbsp;roku szkolnego 2024/2025, nie średnia dzienna. Przestępstwa: te, o&nbsp;których wie policja. Godziny na&nbsp;osi są orientacyjne. Źródło: GUS, POSiR, Badam.',
+
+  /* Oś godzin: kolory pór doby (od–do włącznie) */
+  pory: [
+    { od: 0,  do: 4,  tlo: '#005F73', tekst: '#FFFFFF' },
+    { od: 5,  do: 7,  tlo: '#6FC3A6', tekst: '#001219' },
+    { od: 8,  do: 16, tlo: '#EE9B00', tekst: '#001219' },
+    { od: 17, do: 21, tlo: '#CA6702', tekst: '#001219' },
+    { od: 22, do: 23, tlo: '#005F73', tekst: '#FFFFFF' }
+  ],
+
+  /* Położenia w pikselach (płótno 1600 × 1050) */
+  uklad: {
+    osLewo: 56, osSzerokoscGodziny: 62,
+    poziomy: {                    /* karta (góra), łodyga (góra, wysokość), kropka (góra) */
+      'nad-wysoko': { karta: 150, lodygaGora: 286, lodygaWysokosc: 170, kropka: 454 },
+      'nad-nisko':  { karta: 300, lodygaGora: 436, lodygaWysokosc: 20,  kropka: 454 },
+      'pod-nisko':  { karta: 548, lodygaGora: 500, lodygaWysokosc: 48,  kropka: 490 },
+      'pod-wysoko': { karta: 700, lodygaGora: 500, lodygaWysokosc: 200, kropka: 490 }
+    },
+    domyslnaSzerokoscKarty: 190
+  }
+};
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Typowy dzień w Poznaniu – szkic infografiki</title>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -21,49 +83,59 @@ html,body{background:#f2f2f2}
 .kn{font-size:44px;font-weight:800;color:#9B2226;line-height:1}
 .kd{font-size:17px;font-weight:600;line-height:1.3}
 .ks{font-size:14px;line-height:1.3;color:#3a3a3a;margin-top:2px}
+.os-godz{flex:1;text-align:center;line-height:36px;font-size:14px;font-weight:700}
 </style>
 </head>
 <body>
 <div id="wrap">
 <div style="position:relative;width:1600px;height:1050px;background:#fff;overflow:hidden">
-<h1 style="position:absolute;left:56px;top:52px;margin:0;font-size:56px;font-weight:800;line-height:1.1">Typowy dzień w&nbsp;Poznaniu</h1>
+<h1 id="tytul" style="position:absolute;left:56px;top:52px;margin:0;font-size:56px;font-weight:800;line-height:1.1"></h1>
 <img src="data:image/png;base64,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" alt="Badam – logo" style="position:absolute;right:56px;top:61px;height:46px;width:auto">
 <div style="position:absolute;left:56px;top:130px;width:1488px;height:5px;background:#ED1C24"></div>
-<div class="s" style="left:179px;top:500px;height:48px"></div><div class="p" style="left:174px;top:490px"></div>
-<div class="c" style="left:65px;top:548px;width:230px"><div class="h">Turystyka</div><div class="n">4,3 <small>tys.</small></div><div class="d">gości nocuje w&nbsp;poznańskich obiektach noclegowych</div></div>
-<div class="s" style="left:365px;top:436px;height:20px"></div><div class="p" style="left:360px;top:454px"></div>
-<div class="c" style="left:271px;top:300px;width:190px"><div class="h">Transport</div><div class="n">XX</div><div class="d">pojazdów wyjeżdża z&nbsp;zajezdni</div></div>
-<div class="s" style="left:427px;top:500px;height:200px"></div><div class="p" style="left:422px;top:490px"></div>
-<div class="c" style="left:333px;top:700px;width:190px"><div class="h">Transport</div><div class="n">1,6</div><div class="d">wypadku drogowego</div></div>
-<div class="s" style="left:520px;top:286px;height:170px"></div><div class="p" style="left:515px;top:454px"></div>
-<div class="c" style="left:426px;top:150px;width:190px"><div class="h">Edukacja</div><div class="n">21,4 <small>tys.</small></div><div class="d">uczniów przyjeżdża do&nbsp;szkół w&nbsp;Poznaniu</div></div>
-<div class="s" style="left:675px;top:436px;height:20px"></div><div class="p" style="left:670px;top:454px"></div>
-<div class="c" style="left:581px;top:300px;width:190px"><div class="h">Transport</div><div class="n">11,4 <small>tys.</small></div><div class="d">pasażerów na&nbsp;lotnisku Ławica</div></div>
-<div class="s" style="left:799px;top:500px;height:200px"></div><div class="p" style="left:794px;top:490px"></div>
-<div class="c" style="left:705px;top:700px;width:190px"><div class="h">Kultura</div><div class="n">3,8 <small>tys.</small></div><div class="d">wypożyczeń<br>z&nbsp;Biblioteki&nbsp;Raczyńskich</div></div>
-<div class="s" style="left:892px;top:286px;height:170px"></div><div class="p" style="left:887px;top:454px"></div>
-<div class="c" style="left:798px;top:150px;width:190px"><div class="h">Sport</div><div class="n">2 <small>tys.</small></div><div class="d">wejść na&nbsp;pływalnie miejskie</div></div>
-<div class="s" style="left:1016px;top:500px;height:48px"></div><div class="p" style="left:1011px;top:490px"></div>
-<div class="c" style="left:922px;top:548px;width:190px"><div class="h">Bezpieczeństwo</div><div class="n">34</div><div class="d">przestępstwa stwierdza policja</div></div>
-<div class="s" style="left:1171px;top:436px;height:20px"></div><div class="p" style="left:1166px;top:454px"></div>
-<div class="c" style="left:1077px;top:300px;width:190px"><div class="h">Kultura</div><div class="n">950</div><div class="d">widzów w&nbsp;teatrach i&nbsp;filharmoniach</div></div>
-<div class="s" style="left:1202px;top:500px;height:200px"></div><div class="p" style="left:1197px;top:490px"></div>
-<div class="c" style="left:1108px;top:700px;width:190px"><div class="h">Bezpieczeństwo</div><div class="n">3,2</div><div class="d">pożaru gasi<br>straż&nbsp;pożarna</div></div>
-<div class="s" style="left:1295px;top:286px;height:170px"></div><div class="p" style="left:1290px;top:454px"></div>
-<div class="c" style="left:1201px;top:150px;width:190px"><div class="h">Kultura</div><div class="n">7,3 <small>tys.</small></div><div class="d">widzów w&nbsp;kinach</div></div>
-<div class="s" style="left:1450px;top:500px;height:48px"></div><div class="p" style="left:1445px;top:490px"></div>
-<div class="c" style="left:1356px;top:548px;width:190px"><div class="h">Bezpieczeństwo</div><div class="n">3,4</div><div class="d">osoby trafia do&nbsp;izby wytrzeźwień</div></div>
-<div style="position:absolute;left:56px;top:460px;width:1488px;height:36px;display:flex;border-radius:4px;overflow:hidden"><div style="flex:1;text-align:center;line-height:36px;font-size:14px;font-weight:700;background:#005F73;color:#FFFFFF">0</div><div style="flex:1;text-align:center;line-height:36px;font-size:14px;font-weight:700;background:#005F73;color:#FFFFFF">1</div><div style="flex:1;text-align:center;line-height:36px;font-size:14px;font-weight:700;background:#005F73;color:#FFFFFF">2</div><div style="flex:1;text-align:center;line-height:36px;font-size:14px;font-weight:700;background:#005F73;color:#FFFFFF">3</div><div style="flex:1;text-align:center;line-height:36px;font-size:14px;font-weight:700;background:#005F73;color:#FFFFFF">4</div><div style="flex:1;text-align:center;line-height:36px;font-size:14px;font-weight:700;background:#6FC3A6;color:#001219">5</div><div style="flex:1;text-align:center;line-height:36px;font-size:14px;font-weight:700;background:#6FC3A6;color:#001219">6</div><div style="flex:1;text-align:center;line-height:36px;font-size:14px;font-weight:700;background:#6FC3A6;color:#001219">7</div><div style="flex:1;text-align:center;line-height:36px;font-size:14px;font-weight:700;background:#EE9B00;color:#001219">8</div><div style="flex:1;text-align:center;line-height:36px;font-size:14px;font-weight:700;background:#EE9B00;color:#001219">9</div><div style="flex:1;text-align:center;line-height:36px;font-size:14px;font-weight:700;background:#EE9B00;color:#001219">10</div><div style="flex:1;text-align:center;line-height:36px;font-size:14px;font-weight:700;background:#EE9B00;color:#001219">11</div><div style="flex:1;text-align:center;line-height:36px;font-size:14px;font-weight:700;background:#EE9B00;color:#001219">12</div><div style="flex:1;text-align:center;line-height:36px;font-size:14px;font-weight:700;background:#EE9B00;color:#001219">13</div><div style="flex:1;text-align:center;line-height:36px;font-size:14px;font-weight:700;background:#EE9B00;color:#001219">14</div><div style="flex:1;text-align:center;line-height:36px;font-size:14px;font-weight:700;background:#EE9B00;color:#001219">15</div><div style="flex:1;text-align:center;line-height:36px;font-size:14px;font-weight:700;background:#EE9B00;color:#001219">16</div><div style="flex:1;text-align:center;line-height:36px;font-size:14px;font-weight:700;background:#CA6702;color:#001219">17</div><div style="flex:1;text-align:center;line-height:36px;font-size:14px;font-weight:700;background:#CA6702;color:#001219">18</div><div style="flex:1;text-align:center;line-height:36px;font-size:14px;font-weight:700;background:#CA6702;color:#001219">19</div><div style="flex:1;text-align:center;line-height:36px;font-size:14px;font-weight:700;background:#CA6702;color:#001219">20</div><div style="flex:1;text-align:center;line-height:36px;font-size:14px;font-weight:700;background:#CA6702;color:#001219">21</div><div style="flex:1;text-align:center;line-height:36px;font-size:14px;font-weight:700;background:#005F73;color:#FFFFFF">22</div><div style="flex:1;text-align:center;line-height:36px;font-size:14px;font-weight:700;background:#005F73;color:#FFFFFF">23</div></div>
+<div id="karty"></div>
+<div id="os" style="position:absolute;left:56px;top:460px;width:1488px;height:36px;display:flex;border-radius:4px;overflow:hidden"></div>
 <div style="position:absolute;left:56px;top:868px;width:1488px;height:12px;box-sizing:border-box;border:3px solid #001219;border-top:none"></div>
-<div style="position:absolute;left:660px;top:852px;width:280px;text-align:center;background:#fff;font-size:17px;font-weight:700;line-height:32px">W&nbsp;ciągu całej doby</div>
-<div style="position:absolute;left:56px;top:896px;width:1488px;display:flex;gap:16px"><div class="k"><div class="kn">26</div><div class="kd">dzieci rodzi się</div></div><div class="k"><div class="kn">20</div><div class="kd">osób umiera</div></div><div class="k"><div class="kn">4</div><div class="kd">pary biorą ślub</div></div><div class="k"><div class="kn">15</div><div class="kd">mieszkań oddawanych do&nbsp;użytku</div></div></div>
-<p style="position:absolute;left:56px;top:996px;width:1488px;margin:0;font-size:14px;line-height:1.4;color:#3a3a3a">Liczby to dane roczne za 2025 r. podzielone przez 365. Liczba uczniów to stan z&nbsp;roku szkolnego 2024/2025, nie średnia dzienna. Przestępstwa: te, o&nbsp;których wie policja. Godziny na&nbsp;osi są orientacyjne. Źródło: GUS, POSiR, Badam.</p>
+<div id="doba-etykieta" style="position:absolute;left:660px;top:852px;width:280px;text-align:center;background:#fff;font-size:17px;font-weight:700;line-height:32px"></div>
+<div id="doba" style="position:absolute;left:56px;top:896px;width:1488px;display:flex;gap:16px"></div>
+<p id="stopka" style="position:absolute;left:56px;top:996px;width:1488px;margin:0;font-size:14px;line-height:1.4;color:#3a3a3a"></p>
 </div>
 </div>
 <script>
+/* ---- Kod rysujący infografikę z obiektu DANE (na górze pliku) ---- */
+(function(){
+  var U = DANE.uklad;
+  document.getElementById('tytul').innerHTML = DANE.tytul;
+  document.getElementById('doba-etykieta').innerHTML = DANE.dobaEtykieta;
+  document.getElementById('stopka').innerHTML = DANE.stopka;
+
+  var karty = DANE.karty.map(function(k){
+    var p = U.poziomy[k.poziom];
+    var szer = k.szerokosc || U.domyslnaSzerokoscKarty;
+    var lodyga = Math.round(U.osLewo + U.osSzerokoscGodziny * k.godzina) - 1;
+    var lewo = lodyga - szer/2 + 1;
+    var liczba = k.liczba + (k.jednostka ? ' <small>' + k.jednostka + '</small>' : '');
+    return '<div class="s" style="left:'+lodyga+'px;top:'+p.lodygaGora+'px;height:'+p.lodygaWysokosc+'px"></div>' +
+           '<div class="p" style="left:'+(lodyga-5)+'px;top:'+p.kropka+'px"></div>' +
+           '<div class="c" style="left:'+lewo+'px;top:'+p.karta+'px;width:'+szer+'px">' +
+             '<div class="h">'+k.kategoria+'</div><div class="n">'+liczba+'</div><div class="d">'+k.opis+'</div></div>';
+  }).join('\n');
+  document.getElementById('karty').innerHTML = karty;
+
+  var os = '';
+  for (var g = 0; g < 24; g++) {
+    var pora = DANE.pory.filter(function(p){ return g >= p.od && g <= p.do; })[0];
+    os += '<div class="os-godz" style="background:'+pora.tlo+';color:'+pora.tekst+'">'+g+'</div>';
+  }
+  document.getElementById('os').innerHTML = os;
+
+  document.getElementById('doba').innerHTML = DANE.doba.map(function(d){
+    return '<div class="k"><div class="kn">'+d.liczba+'</div><div class="kd">'+d.opis+'</div></div>';
+  }).join('');
+})();
+
 function fit(){var w=document.getElementById('wrap'),k=Math.min(1,window.innerWidth/1600);w.style.transform='scale('+k+')';document.body.style.height=(1050*k)+'px';}
 fit();window.addEventListener('resize',fit);
 </script>
-</body>
 <script src="../shared/auto-wysokosc.js"></script>
+</body>
 </html>
