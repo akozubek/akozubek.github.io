@@ -3,7 +3,7 @@ layout: post
 title: "Kurs \"Czytelne wykresy w cztery tygodnie\" Klaudii Stano"
 categories: journal
 tags: [kurs,wizualizacja danych]
-image: 2025-07-29-kurs-czytelne-wykresy/cover-chart.jpg
+image: /assets/img/2025-07-29-kurs-czytelne-wykresy/cover-chart.jpg
 ---
 
 

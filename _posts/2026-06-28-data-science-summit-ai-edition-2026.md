@@ -3,7 +3,7 @@ layout: post
 title: "Konferencja Data Science Summit AI Edition 2026"
 categories: journal
 tags: [konferencja]
-image: 2026-06-28-data-science-summit-ai-edition-2026/cover.png
+image: /assets/img/2026-06-28-data-science-summit-ai-edition-2026/cover.png
 ---
 
 [Data Science Summit AI Edition](https://ml.dssconf.pl/) to odsłona konferencji [Data Science Summit](https://dssconf.pl/), jednej z największych tego typu konferencji w Polsce, poświęcona sztucznej inteligencji. Tegoroczna edycja odbyła się 18–19 czerwca 2026 roku.

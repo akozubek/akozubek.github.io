@@ -3,7 +3,7 @@ layout: post
 title: "Konfiguracja Visual Studio Code dla Pythona"
 categories: journal
 tags: [python]
-image: 2025-09-11-python-konfiguracja/laptop-code.jpg
+image: /assets/img/2025-09-11-python-konfiguracja/laptop-code.jpg
 ---
 
 Programuję od dawna i w poprzednich miejscach pracy zawsze mieliśmy mniej lub bardziej kompletną instrukcję, jak postawić środowisko. Niedawno zmieniłam pracę i przy konfiguracji wszystkiego od nowa brakowało mi takiej notatki. Postanowiłam stworzyć ją tutaj, jako przypomnienie dla siebie.

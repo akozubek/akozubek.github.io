@@ -3,7 +3,7 @@ layout: post
 title: "Kurs \"Wykresy dla wkręconych\" Klaudii Stano"
 categories: journal
 tags: [kurs,wizualizacja danych]
-image: 2026-01-14-wykresy-dla-wkreconych/cover.jpg
+image: /assets/img/2026-01-14-wykresy-dla-wkreconych/cover.jpg
 ---
 
 
