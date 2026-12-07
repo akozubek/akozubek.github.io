@@ -1,15 +1,5 @@
 <span class="post-date">
-  <i class="fa fa-calendar" aria-hidden="true"></i>
   {{ page.date | date: "%Y-%m-%d" }}
-  &nbsp;
-  &nbsp;
-  &nbsp;
-  &nbsp;
-  <i class="fa fa-user"></i>
-  {% if page.author %}
-    {{ page.author }}
-  {% else %}
-    {{ site.author }}
-  {% endif %}
-
+  &middot;
+  {% if page.author %}{{ page.author }}{% else %}{{ site.author }}{% endif %}
 </span>

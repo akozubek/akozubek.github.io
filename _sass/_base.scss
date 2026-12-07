@@ -3,57 +3,83 @@
 */
 
 body {
-  font-family: $serif-font-family;
-  font-size: 18px;
+  font-family: $sans-serif-font-family;
+  font-size: 17px;
   color: $body-color;
-  line-height: 1.75rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
 }
 
 @media (max-width: $elements-responsive-width) {
   body {
-    font-size: 14px;
-    line-height: 1.5rem;
+    font-size: 16px;
+    line-height: 1.6;
   }
   body h1 {
-    font-size: 1.5rem;
+    font-size: 1.7rem;
+  }
+  h2 {
+    font-size: 1.35rem;
   }
 }
 
-h1{
-  font-size: 2rem;
-  line-height: 2rem; // Dodane, potencjalnie do przesunięcia do wszystkich nagłówków
+h1 {
+  font-size: 2.2rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
 }
 
 h1 a {
   text-decoration: none;
+  color: $dark-gray-color;
+}
+
+h1 a:hover {
+  color: $accent-color;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: $sans-serif-font-family;
+  font-family: $heading-font-family;
   color: $dark-gray-color;
-  font-weight: 300;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+h2, h3, h4 {
+  line-height: 1.3;
+  margin-top: 2.2rem;
+}
+
+h2 {
+  font-size: 1.55rem;
+}
+
+h3 {
+  font-size: 1.25rem;
 }
 
 a {
+  color: $accent-color;
   text-decoration: underline;
-  color: $dark-gray-color;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 a:hover {
-  color: $link-color;
+  color: $accent-dark-color;
   border-bottom: none;
 }
 
 img {
   max-width: 100%;
   height: auto;
-  border-radius: 5px;
+  border-radius: 12px;
 }
 
 blockquote {
   margin: 10px 20px 10px;
   padding: 0px 15px;
-  border-left: 0.25em solid $extra-light-gray-color;
+  border-left: 0.25em solid $accent-color;
   color: $light-gray-color;
   line-height: 1.5;
 }
@@ -73,7 +99,7 @@ table {
 }
 
 table, th, td {
-  border: 1px solid black;
+  border: 1px solid $extra-light-gray-color;
 }
 
 th, td {

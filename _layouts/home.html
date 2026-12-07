@@ -13,8 +13,8 @@ layout: default
       </div>
     {% endif %}
     <p>
-      {{ post.content | strip_html | truncate: 350 }} <a href="{{ site.github.url }}{{ post.url }}">Czytaj dalej</a>
-      <span class="post-date"><i class="fa fa-calendar" aria-hidden="true"></i> {{ post.date | date: "%Y-%m-%d" }} - <i class="fa fa-clock-o" aria-hidden="true"></i> {% include read-time.html %}</span>
+      {{ post.content | strip_html | truncate: 350 }} <a class="read-more" href="{{ site.github.url }}{{ post.url }}">Czytaj dalej</a>
+      <span class="post-date">{{ post.date | date: "%Y-%m-%d" }} &middot; {% include read-time.html %}</span>
     </p>
   </div>
 {% endfor %}
