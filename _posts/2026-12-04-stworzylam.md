@@ -3,7 +3,7 @@ layout: post
 title: "Google Docs nie wierzy, że coś stworzyłam"
 categories: journal
 tags: [ai, przypał]
-image: /assets/img/2026-12-04-stworzylam/cover.jpeg
+image: /assets/img/2026-12-04-stworzylam/cover.jpg
 ---
 
 AI udowodniło hipotezę Riemanna, a Google Docs nadal podkreśla żeńskie końcówki na czerwono.
