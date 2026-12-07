@@ -1,0 +1,38 @@
+{%- comment -%}
+  Zamienia każde <img src="x.png|jpg|jpeg"> w przekazanym HTML-u na
+  <picture> z x.webp, ale tylko jeśli plik x.webp istnieje w serwisie.
+  W przeciwnym razie zostawia zwykły <img>.
+  Użycie: {% include picture.html html=content %}
+{%- endcomment -%}
+{%- assign parts = include.html | split: '<img ' -%}
+{%- capture out -%}
+{{ parts[0] }}
+{%- for part in parts offset: 1 -%}
+  {%- assign attrs = part | split: '>' | first -%}
+  {%- assign rest = part | remove_first: attrs | remove_first: '>' -%}
+  {%- assign src = '' -%}
+  {%- if attrs contains 'src="' -%}
+    {%- assign src = attrs | split: 'src="' | last | split: '"' | first -%}
+  {%- endif -%}
+  {%- assign ext = src | split: '.' | last | downcase -%}
+  {%- assign webp = '' -%}
+  {%- assign found = nil -%}
+  {%- if ext == 'png' or ext == 'jpg' or ext == 'jpeg' -%}
+    {%- assign base_len = src.size | minus: ext.size -%}
+    {%- assign webp = src | slice: 0, base_len | append: 'webp' -%}
+    {%- assign lookup = webp | remove_first: site.github.url -%}
+    {%- unless lookup contains '://' -%}
+      {%- assign first_char = lookup | slice: 0 -%}
+      {%- if first_char != '/' -%}{%- assign lookup = lookup | prepend: '/' -%}{%- endif -%}
+      {%- assign found = site.static_files | where: 'path', lookup | first -%}
+    {%- endunless -%}
+  {%- endif -%}
+  {%- if found -%}
+    <picture><source srcset="{{ webp }}" type="image/webp"><img {{ attrs }}></picture>
+  {%- else -%}
+    <img {{ attrs }}>
+  {%- endif -%}
+  {{ rest }}
+{%- endfor -%}
+{%- endcapture -%}
+{{ out }}

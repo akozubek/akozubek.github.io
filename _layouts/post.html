@@ -9,7 +9,7 @@ layout: default
   <img src="{{ site.github.url }}{{ page.image }}">
 {% endif %}
 <article>
-  {{ content }}
+  {% include picture.html html=content %}
 </article>
 {% if site.hide_post_date != true %}
   {% include post-date.html %}

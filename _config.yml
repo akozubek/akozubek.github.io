@@ -30,3 +30,17 @@ author:              'Agnieszka Kozubek-Krycuń'
 #  path: rss-feed.xml
 
 hide_related_posts: true
+
+# Pliki pomocnicze, które nie mają trafiać na stronę (lista zastępuje domyślną, więc Gemfile itd. są też tutaj)
+exclude:
+  - Makefile
+  - check.sh
+  - new-post.sh
+  - publish-post.sh
+  - rename-post.sh
+  - make-webp.sh
+  - lagrange.gemspec
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor

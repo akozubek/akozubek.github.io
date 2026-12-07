@@ -3,15 +3,18 @@
 set -euo pipefail
 
 usage() {
-  echo "Użycie: $0 [-d RRRR-MM-DD] <slug> [\"Tytuł\"]" >&2
+  echo "Użycie: $0 [-D] [-d RRRR-MM-DD] <slug> [\"Tytuł\"]" >&2
   echo "  slug: małe litery, cyfry i myślniki (staje się adresem URL artykułu)" >&2
+  echo "  -D  szkic: _drafts/slug.md bez daty (publikacja: ./publish-post.sh)" >&2
   exit 1
 }
 
 date=$(date +%F)
-while getopts "d:h" opt; do
+draft=0
+while getopts "d:Dh" opt; do
   case $opt in
     d) date=$OPTARG ;;
+    D) draft=1 ;;
     *) usage ;;
   esac
 done
@@ -41,16 +44,25 @@ fi
 
 cd "$(dirname "$0")"
 
-name="$date-$slug"
-post="_posts/$name.md"
+if [[ $draft -eq 1 ]]; then
+  name="$slug"
+  post="_drafts/$name.md"
+  mkdir -p _drafts
+else
+  name="$date-$slug"
+  post="_posts/$name.md"
+fi
 imgdir="assets/img/$name"
 default_cover="assets/img/forest.jpg"
 
-clash=(_posts/????-??-??-"$slug".md)
-if [[ -e ${clash[0]} ]]; then
-  echo "Slug już używany przez ${clash[0]} (ten sam adres URL). Nic nie zrobiono." >&2
-  exit 1
-fi
+# Ten sam slug = ten sam adres URL, więc nie może się powtórzyć ani w _posts, ani w _drafts.
+clash=(_posts/????-??-??-"$slug".md _drafts/"$slug".md _drafts/????-??-??-"$slug".md)
+for c in "${clash[@]}"; do
+  if [[ -e $c ]]; then
+    echo "Slug już używany przez $c (ten sam adres URL). Nic nie zrobiono." >&2
+    exit 1
+  fi
+done
 
 if [[ -e $post || -e $imgdir ]]; then
   echo "Już istnieje: $post lub $imgdir. Nic nie zrobiono." >&2
