@@ -1,0 +1,65 @@
+/* Obrazki z klasą .zoom: miniatura w artykule + powiększenie po kliknięciu */
+img.zoom {
+  display: block;
+  width: 320px;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5em auto;
+  cursor: zoom-in;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: auto;
+  padding: 2.5rem 1rem 1rem;
+  background: rgba(17, 24, 39, 0.92);
+  cursor: zoom-out;
+  text-align: center;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox img {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 0.5rem;
+  right: 1rem;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 2.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+body.lightbox-open {
+  overflow: hidden;
+}
+
+.lightbox-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 2.5rem;
+  line-height: 1;
+  padding: 0.3em 0.4em;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.lightbox-nav[hidden] { display: none; }
+.lightbox-prev { left: 0.5rem; }
+.lightbox-next { right: 0.5rem; }

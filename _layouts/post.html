@@ -8,9 +8,15 @@ layout: default
 {% if page.image %}
   <img src="{{ site.github.url }}{{ page.image }}">
 {% endif %}
+{% if page.lightbox %}
+  <link rel="stylesheet" href="{{ site.github.url }}/assets/css/lightbox.css">
+{% endif %}
 <article>
   {% include picture.html html=content %}
 </article>
+{% if page.lightbox %}
+  <script src="{{ site.github.url }}/assets/js/lightbox.js" defer></script>
+{% endif %}
 {% if site.hide_post_date != true %}
   {% include post-date.html %}
 {% endif %}
